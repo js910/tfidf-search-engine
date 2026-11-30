@@ -1,0 +1,6 @@
+numpy
+pandas
+matplotlib
+seaborn
+konlpy  # 형태소 분석(Okt). Java(JDK 8+) 설치 필요
+scikit-learn>=1.2  # TF-IDF 검증, 분류 모델 전용 (TF-IDF·코사인 유사도 핵심 로직에는 사용하지 않음)

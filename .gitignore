@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# 원본 데이터(실행 시 자동 다운로드)와 전처리 캐시
+data/
