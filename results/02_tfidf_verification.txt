@@ -1,0 +1,11 @@
+=== TF-IDF 구현 검증 결과 ===
+TF-IDF 행렬 shape: (9976, 5673)
+[검증] 직접 구현(NumPy) vs Scikit-learn TfidfVectorizer
+  - sklearn 설정: min_df=2, max_df=0.5, smooth_idf=True, sublinear_tf=False, norm='l2'
+  - sklearn 입력: 직접 구현과 같은 Okt 토큰 리스트 (tokenizer/preprocessor=identity, lowercase=False)
+  - 단어 사전 일치: True (5673개)
+  - IDF 최대 오차: 0.00e+00
+  - 행렬 최대 오차: 2.22e-16
+  - 행렬 평균 오차: 1.28e-20
+  - 결과: PASS (허용 오차 1e-06 이내)
+
