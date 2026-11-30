@@ -161,7 +161,7 @@ def section_search(corpus, log: Log) -> None:
     for q in QUERIES:
         log(f"Query: \"{q}\"  →  토큰 {pp.preprocess(q)}")
         rows = engine.search_rows(q, topk=5)
-        for rank, ((score, doc_id, snippet), (_, row)) in enumerate(zip(engine.search(q, 5), rows), 1):
+        for rank, ((score, doc_id, snippet), (_, row)) in enumerate(zip(engine.format_rows(rows), rows), 1):
             log(f"  {rank}. [{score:.3f}] id={doc_id} ({corpus.target_names[corpus.labels[row]]}) \"{snippet}\"")
         log()
 

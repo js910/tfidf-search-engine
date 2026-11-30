@@ -30,9 +30,7 @@ def main() -> None:
         print("사전에 있는 단어가 쿼리에 없어 유사도가 모두 0이다.")
         return
     print(f"Top {args.topk} 결과:")
-    for rank, ((score, doc_id, snippet), (_, row)) in enumerate(
-        zip(engine.search(args.query, topk=args.topk), rows), 1
-    ):
+    for rank, ((score, doc_id, snippet), (_, row)) in enumerate(zip(engine.format_rows(rows), rows), 1):
         label = corpus.target_names[corpus.labels[row]]
         print(f"{rank}. [{score:.3f}] id={doc_id} ({label}) \"{snippet}\"")
 
