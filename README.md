@@ -64,7 +64,8 @@ tfidf-search-engine/
 ├── results/                   # 실험 로그 (01~06)
 ├── images/confusion_matrix.png
 ├── data/                      # 원본·캐시 (레포에 포함하지 않음, 자동 생성)
-└── requirements.txt
+├── requirements.txt
+└── MISSION_GUIDE.md           # 평가 대비 가이드 (학습용)
 ```
 
 ## 데이터
@@ -187,7 +188,9 @@ $$\cos(q, d) = \frac{q \cdot d}{\lVert q \rVert \, \lVert d \rVert}$$
 
 - 쿼리도 리뷰와 **같은 전처리(Okt), 같은 사전, 같은 IDF**로 벡터화한다. 사전에 없는 단어는 무시된다.
 - `doc_matrix @ query_vec` 한 번으로 9,976개 리뷰와의 내적을 모두 구하고, 각 벡터 길이의 곱으로 나눈다.
-- `np.argsort(-scores)`로 상위 k개를 골라 `(점수, NSMC 리뷰 id, 60자 스니펫)`을 반환한다.
+- 문서 벡터 길이는 문서가 바뀌지 않으므로 색인할 때 **한 번만** 계산해 저장한다 (`SearchEngine.doc_norms`).
+- `top_k()`: `np.argpartition`으로 k번째 점수를 O(N)에 찾고 그 이상인 문서만 정렬해 `(점수, NSMC 리뷰 id, 60자 스니펫)`을 반환한다. 동점은 앞 문서가 먼저 나오도록 고정했다.
+- 검색 1회 약 13ms (형태소 분석 포함). 처음에는 문서 길이를 쿼리마다 다시 계산해 242ms였다 (자세한 과정은 [MISSION_GUIDE.md](MISSION_GUIDE.md) 4-3).
 
 계산 과정 (`results/03_search.txt`):
 ```
